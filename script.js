@@ -556,10 +556,11 @@ function openAppBugDetail(order) {
   const text = function(value) {
     return '<span class="detail-item-value">' + escapeHtml(value) + '</span>';
   };
-  const deliveryUser = order.delivery_username || '';
-  const deliveryPass = order.delivery_password || '';
-  const deliveryTg = order.delivery_telegram || '';
-
+    const deliveryUser = order.delivery_username || order.target_username || '';
+  const deliveryPass = order.delivery_password || order.target_password || '';
+  const deliveryTg = order.delivery_telegram || order.buyer_telegram || '';
+  
+  
   document.getElementById('modalOrderCode').textContent = order.order_id || '-';
   document.getElementById('modalBody').innerHTML = [
     '<div class="detail-section">',
@@ -576,7 +577,7 @@ function openAppBugDetail(order) {
     '<div class="detail-grid">',
     item('Produk', text(order.product_name || '-'), true),
     item('Varian', text(order.variant_name || '-'), true),
-    item('Target', makeCopyable(order.target_number || '-'), true),
+        item('Target', makeCopyable(order.target_number || order.target_username || '-'), true),
     item('Catatan', text(order.notes || '-'), true),
     '</div></div>',
 
