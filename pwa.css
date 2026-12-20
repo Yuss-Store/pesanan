@@ -1,0 +1,187 @@
+.icon-btn.pwa-trigger[hidden] {
+  display: none;
+}
+
+.pwa-card {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 94px;
+  z-index: 150;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px;
+  background: var(--surface);
+  border: 2.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(26px);
+  transition: transform 0.4s var(--ease), opacity 0.25s var(--ease), visibility 0s linear 0.4s;
+}
+
+.pwa-card.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: transform 0.4s var(--ease), opacity 0.25s var(--ease), visibility 0s linear 0s;
+}
+
+.pwa-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pwa-tile {
+  flex-shrink: 0;
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pwa-tile-img {
+  display: block;
+  width: 62px;
+  height: 62px;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  background: var(--surface-2);
+}
+
+.pwa-tile-name {
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pwa-copy {
+  min-width: 0;
+}
+
+.pwa-title {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.pwa-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pwa-steps {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  list-style: none;
+  background: var(--surface-2);
+  border: 2px dashed var(--line-soft);
+  border-radius: var(--radius-sm);
+}
+
+.pwa-card.is-ios .pwa-steps {
+  display: flex;
+}
+
+.pwa-steps li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pwa-steps i {
+  display: inline-block;
+  margin: 0 2px;
+  font-size: 15px;
+  vertical-align: -2px;
+}
+
+.pwa-step-n {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--amber);
+  color: #0e1b2c;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.pwa-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pwa-btn {
+  flex: 1;
+  padding: 11px 12px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s var(--ease);
+}
+
+.pwa-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+
+.pwa-btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.pwa-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.pwa-btn-ghost {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.pwa-btn-main {
+  flex: 1.7;
+  background: var(--blue);
+  color: #fff;
+}
+
+.pwa-card.is-ios .pwa-btn-main {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-card,
+  .pwa-card.show {
+    transition: none;
+  }
+}

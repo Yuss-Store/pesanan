@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>YussXy OrderCenter</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e1b2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YussXy OrderCenter">
+
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="pwa.css">
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+
+  <div class="pin-screen" id="pinScreen">
+    <div class="pin-card">
+      <div class="pin-logo">
+        <img src="logo1.jpg" alt="Logo" onerror="this.parentElement.innerHTML='<i class=\'ri-store-3-line\'></i>'">
+      </div>
+      <h1 class="pin-title">YussXy OrderCenter</h1>
+      <p class="pin-sub">Masukkan PIN untuk melanjutkan</p>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" class="pin-key" data-key="1">1</button>
+        <button type="button" class="pin-key" data-key="2">2</button>
+        <button type="button" class="pin-key" data-key="3">3</button>
+        <button type="button" class="pin-key" data-key="4">4</button>
+        <button type="button" class="pin-key" data-key="5">5</button>
+        <button type="button" class="pin-key" data-key="6">6</button>
+        <button type="button" class="pin-key" data-key="7">7</button>
+        <button type="button" class="pin-key" data-key="8">8</button>
+        <button type="button" class="pin-key" data-key="9">9</button>
+        <button type="button" class="pin-key pin-key-ghost" data-key="clear"><i class="ri-close-line"></i></button>
+        <button type="button" class="pin-key" data-key="0">0</button>
+        <button type="button" class="pin-key pin-key-ghost" data-key="del"><i class="ri-backspace-line"></i></button>
+      </div>
+      <p class="pin-error" id="pinError"></p>
+    </div>
+  </div>
+
+  <div class="app-content" id="appContent" aria-hidden="true">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo">
+          <img src="logo1.jpg" alt="Logo" onerror="this.parentElement.innerHTML='<i class=\'ri-store-3-line\'></i>'">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">YussXy OrderCenter</span>
+          <span class="brand-live"><span class="live-dot"></span>Live Monitor</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="soundBtn" title="Suara"><i class="ri-volume-up-line"></i></button>
+        <button type="button" class="icon-btn" id="darkModeBtn" title="Tema"><i class="ri-moon-line"></i></button>
+        <button type="button" class="icon-btn primary" id="refreshBtn" title="Muat ulang">
+          <i class="ri-refresh-line"></i>
+          <span class="badge" id="newBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-dot blue"></span><span class="stat-label">Total</span></div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-trend" id="statTotalTrend"><i class="ri-arrow-right-line"></i><span>0%</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-dot amber"></span><span class="stat-label">Pending</span></div>
+        <div class="stat-value" id="statPending">0</div>
+        <div class="stat-trend" id="statPendingTrend"><i class="ri-arrow-right-line"></i><span>0%</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-dot green"></span><span class="stat-label">Selesai</span></div>
+        <div class="stat-value" id="statSuccess">0</div>
+        <div class="stat-trend" id="statSuccessTrend"><i class="ri-arrow-right-line"></i><span>0%</span></div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-top"><span class="stat-dot coral"></span><span class="stat-label">Revenue</span></div>
+        <div class="stat-value" id="statRevenue">Rp 0</div>
+        <div class="stat-trend" id="statRevenueTrend"><i class="ri-arrow-right-line"></i><span>0%</span></div>
+      </div>
+    </section>
+
+    <section class="compare-bar">
+      <div class="compare-head">
+        <i class="ri-line-chart-line"></i>
+        <span>Compare</span>
+      </div>
+      <div class="compare-tabs" id="compareTabs">
+        <button type="button" class="compare-tab active" data-range="today">Hari Ini</button>
+        <button type="button" class="compare-tab" data-range="7d">7 Hari</button>
+        <button type="button" class="compare-tab" data-range="30d">30 Hari</button>
+      </div>
+      <div class="compare-result" id="compareResult">
+        <span class="compare-dot"></span>
+        <span id="compareText">Memuat...</span>
+      </div>
+    </section>
+
+    <section class="section-switch" id="orderSectionSwitch">
+      <button type="button" class="section-btn active" data-section="produk"><i class="ri-shopping-bag-3-line"></i><span>Terbaru</span></button>
+      <button type="button" class="section-btn" data-section="bug"><i class="ri-bug-line"></i><span>Jasa Bug</span></button>
+      <button type="button" class="section-btn" data-section="appbug"><i class="ri-smartphone-line"></i><span>Apk Bug</span></button>
+      <button type="button" class="section-btn" data-section="panel"><i class="ri-server-line"></i><span>Panel</span></button>
+    </section>
+
+    <section class="filter-bar" id="mainFilterBar">
+      <div class="search-box">
+        <i class="ri-search-line"></i>
+        <input type="text" id="searchInput" placeholder="Cari kode, nama, email...">
+        <button type="button" class="search-clear" id="searchClear"><i class="ri-close-circle-fill"></i></button>
+      </div>
+      <div class="chips-wrap">
+        <div class="chips" id="filterChips">
+          <button type="button" class="chip active" data-filter="all">Semua</button>
+          <button type="button" class="chip" data-filter="pending">Pending</button>
+          <button type="button" class="chip" data-filter="processing">Proses</button>
+          <button type="button" class="chip" data-filter="completed">Selesai</button>
+          <button type="button" class="chip" data-filter="cancelled">Batal</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" id="mainToolbarBar">
+      <div class="toolbar-left">
+        <label class="checkbox">
+          <input type="checkbox" id="selectAllCheckbox">
+          <span class="box"><i class="ri-check-line"></i></span>
+          <span class="checkbox-label">Pilih Semua</span>
+        </label>
+        <div class="bulk-actions" id="bulkActions">
+          <span class="bulk-count" id="bulkCount">0</span>
+          <button type="button" class="bulk-btn success" id="bulkCompleteBtn"><i class="ri-check-line"></i></button>
+          <button type="button" class="bulk-btn danger" id="bulkDeleteBtn"><i class="ri-delete-bin-line"></i></button>
+          <button type="button" class="bulk-btn" id="bulkClearBtn"><i class="ri-close-line"></i></button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <select class="sort-select" id="sortSelect">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+          <option value="priceHigh">Harga ↓</option>
+          <option value="priceLow">Harga ↑</option>
+        </select>
+        <div class="date-range">
+          <i class="ri-calendar-line"></i>
+          <input type="date" id="dateFrom" class="date-input">
+          <span class="date-sep">→</span>
+          <input type="date" id="dateTo" class="date-input">
+          <button type="button" class="date-clear" id="dateClear"><i class="ri-close-line"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <main class="list-container" id="listContainer">
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        <p>Memuat pesanan...</p>
+      </div>
+      <div class="empty-state" id="emptyState">
+        <i class="ri-inbox-archive-line"></i>
+        <p>Belum ada pesanan</p>
+        <span>Data akan muncul otomatis</span>
+      </div>
+      <div class="order-list" id="orderList"></div>
+    </main>
+    
+    
+    
+    <section class="panel-view" id="appBugOrdersView">
+      <div class="panel-head">
+        <div>
+          <h3>Pesanan Apk Bug</h3>
+          <p>Kelola pesanan aplikasi bug dari web utama.</p>
+        </div>
+        <button type="button" class="icon-btn" id="refreshAppBugBtn"><i class="ri-refresh-line"></i></button>
+      </div>
+      <div class="chips-wrap">
+        <div class="chips" id="appBugChips">
+          <button type="button" class="chip active" data-appbug-filter="all">Semua</button>
+          <button type="button" class="chip" data-appbug-filter="pending">Pending</button>
+          <button type="button" class="chip" data-appbug-filter="processing">Proses</button>
+          <button type="button" class="chip" data-appbug-filter="success">Selesai</button>
+          <button type="button" class="chip" data-appbug-filter="failed">Gagal</button>
+        </div>
+      </div>
+      <br>
+      <div id="pesananAppBugList" class="order-list"></div>
+    </section>
+
+    <section class="panel-view" id="panelOrdersView">
+      <div class="panel-head">
+        <div>
+          <h3>Pesanan Panel Pterodactyl</h3>
+          <p>Kelola pesanan dan kirim detail akun via WhatsApp.</p>
+        </div>
+        <button type="button" class="icon-btn" id="refreshPanelBtn"><i class="ri-refresh-line"></i></button>
+      </div>
+      <div class="chips-wrap">
+        <div class="chips" id="panelChips">
+          <button type="button" class="chip active" data-panel-filter="all">Semua</button>
+          <button type="button" class="chip" data-panel-filter="pending">Pending</button>
+          <button type="button" class="chip" data-panel-filter="processing">Proses</button>
+          <button type="button" class="chip" data-panel-filter="success">Selesai</button>
+          <button type="button" class="chip" data-panel-filter="failed">Batal</button>
+        </div>
+        
+      </div>
+      <br>
+      <div id="pesananPanelList" class="order-list"></div>
+    </section>
+
+    <div class="pagination" id="pagination">
+      <button type="button" class="page-btn" id="prevBtn"><i class="ri-arrow-left-s-line"></i></button>
+      <span class="page-info" id="pageInfo">1 / 1</span>
+      <button type="button" class="page-btn" id="nextBtn"><i class="ri-arrow-right-s-line"></i></button>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button type="button" class="nav-btn active" data-nav="orders"><i class="ri-file-list-3-line"></i><span>Pesanan</span></button>
+      <button type="button" class="nav-btn" data-nav="stats"><i class="ri-bar-chart-2-line"></i><span>Statistik</span></button>
+      <button type="button" class="nav-btn" data-nav="panel"><i class="ri-server-line"></i><span>Panel</span></button>
+    </nav>
+
+  </div>
+
+</div>
+
+<div class="modal" id="detailModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <div class="modal-icon"><i class="ri-file-list-3-line"></i></div>
+        <div>
+          <h3>Detail Pesanan</h3>
+          <p id="modalOrderCode">-</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" id="closeModalBtn"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="statsModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <div class="modal-icon"><i class="ri-bar-chart-2-line"></i></div>
+        <div>
+          <h3>Statistik Lengkap</h3>
+          <p>Performa toko</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" id="closeStatsBtn"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="modal-body" id="statsBody"></div>
+  </div>
+</div>
+
+<div class="confirm" id="confirmModal">
+  <div class="confirm-card">
+    <div class="confirm-icon danger" id="confirmIcon"><i class="ri-delete-bin-line"></i></div>
+    <h3 class="confirm-title" id="confirmTitle">Yakin?</h3>
+    <p class="confirm-message" id="confirmMessage">Aksi ini tidak bisa dibatalkan.</p>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-btn ghost" id="confirmCancelBtn">Batal</button>
+      <button type="button" class="confirm-btn danger" id="confirmOkBtn">Ya, Lanjut</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js?v=5"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
+  });
+}
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
